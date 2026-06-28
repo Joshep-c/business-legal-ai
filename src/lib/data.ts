@@ -57,5 +57,5 @@ export function getMetrics(): MetricsResponse {
 
   const sorted = [...all].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 
-  return { total: all.length, byCategory, byStatus, recent: sorted.slice(0, 5) };
+  return { total: all.length, byCategory, byStatus, consultations: all, recent: sorted.slice(0, 5) };
 }

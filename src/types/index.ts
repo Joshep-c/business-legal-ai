@@ -48,6 +48,7 @@ export interface MetricsResponse {
   total: number;
   byCategory: Record<Category, number>;
   byStatus: Record<EstadoConsulta, number>;
+  consultations: Consultation[];
   recent: Consultation[];
 }
 
