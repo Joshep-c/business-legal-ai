@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { useChat } from "@/hooks/useChat";
 import { UserForm } from "./UserForm";
 import { ChatMessage } from "./ChatMessage";
@@ -39,6 +41,15 @@ export function ChatBot({ initialCategory }: ChatBotProps) {
 
   return (
     <div className="mx-auto flex h-[600px] max-w-2xl flex-col rounded-xl border bg-card">
+      <div className="w-full max-w-2xl mb-4 px-4 pt-4">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Volver al inicio
+        </Link>
+      </div>
       <div className="flex-1 space-y-4 overflow-y-auto p-4">
         {messages.length === 0 && (
           <p className="py-8 text-center text-sm text-muted-foreground">

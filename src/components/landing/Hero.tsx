@@ -18,7 +18,7 @@ export function Hero() {
           <Button size="lg">Consultar ahora</Button>
         </Link>
         <Link href="/admin">
-          <Button variant="outline" size="lg">Dashboard</Button>
+          <Button variant="outline" size="lg">Admin</Button>
         </Link>
       </div>
       <div className="mt-8 grid grid-cols-3 gap-8 text-center">

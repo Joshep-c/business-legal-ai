@@ -1,6 +1,6 @@
 import type { Category } from "@/types";
 
-const RESPONSES: Record<Category, string> = {
+export const RESPONSES: Record<Category, string> = {
   servicios:
     `En Business & Legal AI ofrecemos tres planes:\n- **Plan Básico** (S/199/mes): orientación general, asistente 24/7, hasta 50 consultas.\n- **Plan Pro** (S/499/mes): asesoría con especialistas, reportes, hasta 200 consultas.\n- **Plan Enterprise**: integración API, usuarios ilimitados, soporte dedicado (precio a cotizar).\n\n¿Te gustaría que te ayude a elegir el plan ideal para tu negocio?`,
   legal:

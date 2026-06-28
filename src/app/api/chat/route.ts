@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { classifyConsult } from "@/lib/classifier";
-import { buildSystemPrompt, callNvidiaAI } from "@/lib/ai";
 import { saveConsultation } from "@/lib/data";
-import { getMockResponse } from "@/lib/responses";
+import { RESPONSES } from "@/lib/responses";
 import { CONTEXT } from "@/lib/contexts";
 import type { Category } from "@/types";
 
@@ -23,17 +22,65 @@ export async function POST(request: NextRequest) {
       : "servicios";
 
     const { category, shouldDerive } = classifyConsult(consulta, buttonCategory);
+    const contexto = CONTEXT[category];
 
-    const systemPrompt = buildSystemPrompt(category);
-    const aiResponse = await callNvidiaAI([
-      { role: "system", content: systemPrompt },
-      { role: "user", content: consulta },
-    ]);
+    const systemPrompt = `Eres el asistente virtual de Business & Legal AI.
+
+## CATEGORÍA ACTIVA
+${category.toUpperCase()}
+
+## BASE DE CONOCIMIENTO (contexto recuperado)
+${contexto}
+
+## REGLAS
+- Usa SOLO la información del bloque anterior
+- Casos complejos legales (demandas, juicios, despidos, embargos): derivar a asesor
+- Responde en español, profesional y conciso, máximo 5 oraciones
+- No inventes datos ni precios fuera del contexto
+- Sin saludos extensos`;
+
+    let respuesta: string;
+
+    if (shouldDerive) {
+      respuesta = RESPONSES["asesor"];
+    } else {
+      const apiKey = process.env.NVIDIA_API_KEY;
+      if (apiKey) {
+        try {
+          const aiRes = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${apiKey}`,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              model: process.env.NVIDIA_MODEL ?? "meta/llama-3.3-70b-instruct",
+              messages: [
+                { role: "system", content: systemPrompt },
+                { role: "user", content: consulta },
+              ],
+              temperature: 0.2,
+              top_p: 0.7,
+              max_tokens: 1024,
+              stream: false,
+            }),
+          });
+
+          if (aiRes.ok) {
+            const data = await aiRes.json();
+            respuesta = data.choices?.[0]?.message?.content ?? RESPONSES[category];
+          } else {
+            respuesta = RESPONSES[category];
+          }
+        } catch {
+          respuesta = RESPONSES[category];
+        }
+      } else {
+        respuesta = RESPONSES[category];
+      }
+    }
 
     const estado = shouldDerive ? "derivado" : "respondido";
-    const respuesta = shouldDerive
-      ? CONTEXT.asesor
-      : (aiResponse?.content ?? getMockResponse(category));
 
     const saved = saveConsultation({
       nombre, empresa: empresa || "", contacto,
