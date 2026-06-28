@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import type { Category, CategoryConfig } from "@/types";
+import type { CategoryConfig } from "@/types";
 
 const CATEGORIES: CategoryConfig[] = [
   { id: "laboral", label: "Laboral", description: "Despidos, indemnizaciones, convenios colectivos", icon: "⚖️" },

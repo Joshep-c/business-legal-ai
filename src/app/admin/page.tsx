@@ -10,17 +10,12 @@ export default function AdminPage() {
   const [metrics, setMetrics] = useState<MetricsResponse | null>(null);
   const [loading, setLoading] = useState(true);
 
-  async function loadMetrics() {
-    setLoading(true);
-    try {
-      const res = await fetch("/api/metrics");
-      if (res.ok) setMetrics(await res.json());
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  useEffect(() => { loadMetrics(); }, []);
+  useEffect(() => {
+    fetch("/api/metrics")
+      .then((res) => res.ok ? res.json() : null)
+      .then((data) => { if (data) setMetrics(data); })
+      .finally(() => setLoading(false));
+  }, []);
 
   const handleDerivar = async (id: string) => {
     const res = await fetch("/api/status", {
@@ -28,7 +23,10 @@ export default function AdminPage() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id, estado: "derivado" }),
     });
-    if (res.ok) loadMetrics();
+    if (res.ok) {
+      const data = await fetch("/api/metrics");
+      if (data.ok) setMetrics(await data.json());
+    }
   };
 
   if (loading) return <p className="text-muted-foreground">Cargando...</p>;
