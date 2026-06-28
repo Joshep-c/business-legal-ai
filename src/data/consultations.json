@@ -1,0 +1,152 @@
+[
+  {
+    "id": "c001",
+    "categoria": "laboral",
+    "consulta": "Me despidieron sin previo aviso luego de 3 años en la empresa. ¿Qué indemnización me corresponde?",
+    "respuesta": "Según el artículo 245 de la Ley de Contrato de Trabajo, le corresponde una indemnización equivalente a un mes de sueldo por cada año trabajado o fracción mayor de 3 meses. Al tener 3 años de antigüedad, le corresponden 3 sueldos. Además, debe recibir el preaviso (1 mes) y la integración del mes de despido. Recomendamos presentar un telegrama laboral dentro de los 30 días hábiles.",
+    "estado": "respondido",
+    "usuario": {
+      "nombre": "Carlos Mendoza",
+      "empresa": "TechSolutions SA",
+      "contacto": "carlos@email.com",
+      "tipo_usuario": "pyme"
+    },
+    "createdAt": "2026-06-20T14:30:00Z",
+    "updatedAt": "2026-06-20T14:35:00Z"
+  },
+  {
+    "id": "c002",
+    "categoria": "tributario",
+    "consulta": "¿Cómo puedo deducir el IVA de mis compras como monotributista?",
+    "respuesta": "Los monotributistas NO pueden deducir el IVA de sus compras. El régimen de monotributo es simplificado y no discrimina IVA. Si necesita facturar con IVA y deducir crédito fiscal, deberá migrar al régimen general (responsable inscripto). Le sugerimos consultar con un contador para evaluar cuándo le conviene el cambio.",
+    "estado": "respondido",
+    "usuario": {
+      "nombre": "Ana López",
+      "empresa": "Estudio Creativo",
+      "contacto": "ana@estudiocreativo.com",
+      "tipo_usuario": "emprendedor"
+    },
+    "createdAt": "2026-06-21T09:15:00Z",
+    "updatedAt": "2026-06-21T09:20:00Z"
+  },
+  {
+    "id": "c003",
+    "categoria": "corporativo",
+    "consulta": "Quiero constituir una SAS. ¿Cuáles son los pasos y costos aproximados?",
+    "respuesta": "Para constituir una SAS necesita: 1) Reserva de nombre en la IGJ ($2,000 aprox), 2) Acta constitutiva firmada por escribano, 3) Depósito del capital social ($100,000 mín), 4) Inscripción en IGJ ($15,000 aprox). El proceso total toma 15-20 días hábiles. Recomendamos contar con un abogado societario para el armado del contrato.",
+    "estado": "respondido",
+    "usuario": {
+      "nombre": "Martín Rivas",
+      "empresa": "Rivas & Asociados",
+      "contacto": "martin@rivasasoc.com",
+      "tipo_usuario": "pyme"
+    },
+    "createdAt": "2026-06-22T11:00:00Z",
+    "updatedAt": "2026-06-22T11:10:00Z"
+  },
+  {
+    "id": "c004",
+    "categoria": "contratos",
+    "consulta": "Firmé un contrato de alquiler comercial y el local tiene problemas de humedad. ¿Puedo rescindir?",
+    "respuesta": "Si el contrato no menciona las humedades y estas afectan el uso del inmueble, puede intimar al locador a reparar (art. 1205 CCyC). Si no lo hace en 30 días, puede resolver el contrato. Guarde fotos, mensajes y testigos. Recomendamos enviar carta documento antes de tomar cualquier medida.",
+    "estado": "respondido",
+    "usuario": {
+      "nombre": "Laura Fernádez",
+      "empresa": "Moda Urbana",
+      "contacto": "laura@modaurbana.com",
+      "tipo_usuario": "emprendedor"
+    },
+    "createdAt": "2026-06-22T15:45:00Z",
+    "updatedAt": "2026-06-22T15:50:00Z"
+  },
+  {
+    "id": "c005",
+    "categoria": "laboral",
+    "consulta": "Uno de mis empleados renunció y no quiere firmar la renuncia. ¿Qué hago?",
+    "respuesta": "Si el empleado renuncia verbalmente pero se niega a firmar, usted debe mantener la relación laboral activa y seguir pagando salarios para evitar un eventual reclamo por despido. Envíe una carta documento intimándolo a que ratifique su renuncia por escrito. Si no responde en 48h, asista a un abogado laboral para evaluar medidas.",
+    "estado": "derivado",
+    "usuario": {
+      "nombre": "Pedro García",
+      "empresa": "Distribuidora del Oeste",
+      "contacto": "pedro@distoeste.com",
+      "tipo_usuario": "pyme"
+    },
+    "createdAt": "2026-06-23T08:30:00Z",
+    "updatedAt": "2026-06-23T08:35:00Z"
+  },
+  {
+    "id": "c006",
+    "categoria": "comercial",
+    "consulta": "Mi competencia está usando un nombre similar al de mi marca. ¿Puedo demandar?",
+    "respuesta": "Si su marca está registrada en el INPI, puede iniciar una acción por infracción marcaria. Si no está registrada, aún puede reclamar por competencia desleal basándose en el uso previo y la confusión en el mercado. Recomendamos: 1) Registrar la marca urgentemente, 2) Reunir pruebas de uso anterior, 3) Consultar con un abogado de propiedad intelectual.",
+    "estado": "respondido",
+    "usuario": {
+      "nombre": "Sofía Martínez",
+      "empresa": "GreenLife",
+      "contacto": "sofia@greenlife.com",
+      "tipo_usuario": "emprendedor"
+    },
+    "createdAt": "2026-06-23T16:00:00Z",
+    "updatedAt": "2026-06-23T16:05:00Z"
+  },
+  {
+    "id": "c007",
+    "categoria": "tributario",
+    "consulta": "Tuve un juicio laboral y perdí. ¿Puedo deducir los gastos de impositiva?",
+    "respuesta": "Las indemnizaciones laborales pagadas son deducibles del Impuesto a las Ganancias como gasto del año fiscal en que se pagan. Los honorarios de abogados también son deducibles. IMPORTANTE: Las multas y recargos NO son deducibles. Le sugerimos llevar toda la documentación a su contador para registrar correctamente en el balance.",
+    "estado": "derivado",
+    "usuario": {
+      "nombre": "Ricardo Núñez",
+      "empresa": "Constructora RN",
+      "contacto": "ricardo@constructora-rn.com",
+      "tipo_usuario": "pyme"
+    },
+    "createdAt": "2026-06-24T10:20:00Z",
+    "updatedAt": "2026-06-24T10:25:00Z"
+  },
+  {
+    "id": "c008",
+    "categoria": "propiedad-intelectual",
+    "consulta": "Un ex empleado se llevó la base de clientes. ¿Puedo hacer algo legal?",
+    "respuesta": "La sustracción de una base de datos de clientes puede configurar: 1) Violación de secreto comercial (si implementó medidas de confidencialidad), 2) Infracción a la ley de propiedad intelectual si la base es original, 3) Competencia desleal. La clave está en demostrar que existían acuerdos de confidencialidad firmados. Este caso debe ser tratado por un abogado especializado.",
+    "estado": "derivado",
+    "usuario": {
+      "nombre": "Gabriela Torres",
+      "empresa": "Seguros del Centro",
+      "contacto": "gabriela@seguroscentro.com",
+      "tipo_usuario": "pyme"
+    },
+    "createdAt": "2026-06-24T14:00:00Z",
+    "updatedAt": "2026-06-24T14:05:00Z"
+  },
+  {
+    "id": "c009",
+    "categoria": "corporativo",
+    "consulta": "¿Puedo ser gerente de mi propia SAS sin estar registrado en AFIP?",
+    "respuesta": "No. Para ser gerente de una SAS debe tener CUIT activa y estar inscripto en AFIP con clave fiscal nivel 3 o superior. Además, debe estar registrado como trabajador autónomo (monotributo o autónomo). Sin CUIT activa, la IGJ rechazará su designación como gerente.",
+    "estado": "respondido",
+    "usuario": {
+      "nombre": "Tomás Herrera",
+      "empresa": "DevCore",
+      "contacto": "tomas@devcore.dev",
+      "tipo_usuario": "emprendedor"
+    },
+    "createdAt": "2026-06-25T09:30:00Z",
+    "updatedAt": "2026-06-25T09:35:00Z"
+  },
+  {
+    "id": "c010",
+    "categoria": "contratos",
+    "consulta": "Un proveedor no cumplió con la entrega y perdí una venta. ¿Puedo reclamar daños?",
+    "respuesta": "Sí, puede reclamar los daños y perjuicios si: 1) Existía un contrato o al menos un acuerdo de compraventa, 2) El incumplimiento le generó un daño cierto (pérdida de la venta), 3) Notificó al proveedor dentro de un plazo razonable. Recomendamos enviar carta documento detallando el reclamo y los montos antes de iniciar acciones legales.",
+    "estado": "pendiente",
+    "usuario": {
+      "nombre": "Valentina Paz",
+      "empresa": "Paz Eventos",
+      "contacto": "vale@pazeventos.com",
+      "tipo_usuario": "emprendedor"
+    },
+    "createdAt": "2026-06-26T11:00:00Z",
+    "updatedAt": "2026-06-26T11:00:00Z"
+  }
+]
