@@ -86,6 +86,7 @@ ${contexto}
       }
 
       const data = await aiRes.json();
+      console.log("NVIDIA raw response:", JSON.stringify(data));
       respuesta = data.choices?.[0]?.message?.content?.trim();
       if (!respuesta) {
         return NextResponse.json(
