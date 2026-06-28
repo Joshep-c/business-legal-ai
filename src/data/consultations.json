@@ -37,5 +37,83 @@
     "estado": "respondido",
     "createdAt": "2026-06-28T04:47:35.971Z",
     "updatedAt": "2026-06-28T04:47:35.971Z"
+  },
+  {
+    "id": "41c8d8cc-8710-464f-a702-a831f286a492",
+    "nombre": "Juan perez",
+    "empresa": "Mi empresa",
+    "contacto": "joshep.antony.cc.l@gmail.com",
+    "tipo_usuario": "asesor",
+    "categoria": "servicios",
+    "consulta": "hola",
+    "respuesta": "¿En qué puedo ayudarte sobre nuestros servicios? Tenemos el Plan Básico por S/ 199/mes, el Plan Pro por S/ 499/mes y el Plan Enterprise con precio a cotizar. ¿Necesitas más información sobre alguno de ellos?",
+    "estado": "respondido",
+    "createdAt": "2026-06-28T04:52:31.572Z",
+    "updatedAt": "2026-06-28T04:52:31.572Z"
+  },
+  {
+    "id": "621c2192-6e94-45fd-b01f-4712e3b3ebd2",
+    "nombre": "vsfsf",
+    "empresa": "Mi empresa",
+    "contacto": "joshep.antony.cc.l@gmail.com",
+    "tipo_usuario": "emprendedor",
+    "categoria": "servicios",
+    "consulta": "hola",
+    "respuesta": "¿En qué puedo ayudarte respecto a nuestros servicios de asesoría y consultoría? Tenemos tres planes disponibles: Plan Básico, Plan Pro y Plan Enterprise, cada uno con beneficios y precios diferentes. ¿Te gustaría saber más sobre alguno de ellos?",
+    "estado": "respondido",
+    "createdAt": "2026-06-28T04:55:04.198Z",
+    "updatedAt": "2026-06-28T04:55:04.198Z"
+  },
+  {
+    "id": "eac50c1e-db07-425a-9803-a9f06f97c388",
+    "nombre": "vsfsf",
+    "empresa": "Mi empresa",
+    "contacto": "joshep.antony.cc.l@gmail.com",
+    "tipo_usuario": "emprendedor",
+    "categoria": "servicios",
+    "consulta": "no quiero planes",
+    "respuesta": "Entiendo. Si no deseas contratar ninguno de nuestros planes, puedes utilizar nuestros servicios de asesoría legal de forma esporádica, derivando tus casos complejos a nuestros asesores especializados. ¿Necesitas derivar algún caso específico?",
+    "estado": "respondido",
+    "createdAt": "2026-06-28T04:55:38.732Z",
+    "updatedAt": "2026-06-28T04:55:38.732Z"
+  },
+  {
+    "id": "a2ce4d21-9ab8-49c0-8564-1446f453c072",
+    "nombre": "Fernando",
+    "empresa": "FIMAKI",
+    "contacto": "924280775",
+    "tipo_usuario": "emprendedor",
+    "categoria": "servicios",
+    "consulta": "cuántos años tengo?",
+    "respuesta": "No tengo información sobre tu edad. ¿Necesitas ayuda con algo relacionado a nuestros servicios?",
+    "estado": "respondido",
+    "createdAt": "2026-06-28T05:02:16.088Z",
+    "updatedAt": "2026-06-28T05:02:16.088Z"
+  },
+  {
+    "id": "c995bf9f-b082-489b-98d4-b630f1f6a94a",
+    "nombre": "Fernando",
+    "empresa": "FIMAKI",
+    "contacto": "924280775",
+    "tipo_usuario": "emprendedor",
+    "categoria": "legal",
+    "consulta": "que necesito para poner una denuncia por perjuicios?",
+    "respuesta": "\nPROTOCOLO DE DERIVACIÓN:\n- Horario: Lunes a Viernes 9am-6pm (GMT-5)\n- Canales: WhatsApp +51 900 000 000 / contacto@businesslegalai.com\n- Respuesta garantizada: 2 horas en horario hábil\n- Urgencias legales: derivación inmediata a abogado de guardia\n- El asesor recibirá el historial completo de la conversación\n",
+    "estado": "derivado",
+    "createdAt": "2026-06-28T05:02:34.921Z",
+    "updatedAt": "2026-06-28T05:02:34.921Z"
+  },
+  {
+    "id": "e467d920-c3d6-4de0-add0-7826e7d01d01",
+    "nombre": "Adrian",
+    "empresa": "FIMAKI",
+    "contacto": "924280775",
+    "tipo_usuario": "emprendedor",
+    "categoria": "legal",
+    "consulta": "como puedo poner un negocio?",
+    "respuesta": "Para poner un negocio, es importante considerar varios aspectos legales. Debes verificar las cláusulas de incumplimiento, plazos y penalidades en los contratos que firmes. También es crucial conocer el proceso de cobranza, que inicia con una carta notarial y puede seguir con un proceso ejecutivo si la deuda supera los S/1,000. Es recomendable consultar con un asesor legal para asegurarte de cumplir con todos los requisitos legales y tributarios, como los establecidos por la SUNAT. Si el negocio implica contratación de personal, debes seguir el procedimiento del MINTRA para el cese de empleados y considerar la liquidación de beneficios como CTS, vacaciones y gratificación proporcional.",
+    "estado": "respondido",
+    "createdAt": "2026-06-28T05:02:52.481Z",
+    "updatedAt": "2026-06-28T05:02:52.481Z"
   }
 ]
