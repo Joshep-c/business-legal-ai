@@ -14,12 +14,12 @@ import { StatusBadge } from "@/components/shared/StatusBadge";
 import type { Consultation, Category } from "@/types";
 
 const CATEGORY_LABELS: Record<Category, string> = {
-  laboral: "Laboral",
-  tributario: "Tributario",
-  corporativo: "Corporativo",
-  contratos: "Contratos",
-  comercial: "Comercial",
-  "propiedad-intelectual": "Prop. Intelectual",
+  servicios: "Servicios",
+  legal: "Legal",
+  tramites: "Trámites",
+  eventos: "Eventos",
+  cotizar: "Cotizar",
+  asesor: "Asesor",
 };
 
 interface ConsultTableProps {
@@ -67,11 +67,11 @@ export function ConsultTable({ consultations, onDerivar }: ConsultTableProps) {
           {filtered.map((c) => (
             <TableRow key={c.id}>
               <TableCell className="text-xs">{new Date(c.createdAt).toLocaleDateString("es-AR")}</TableCell>
-              <TableCell>{c.usuario.nombre}</TableCell>
+              <TableCell>{c.nombre}</TableCell>
               <TableCell>{CATEGORY_LABELS[c.categoria]}</TableCell>
               <TableCell><StatusBadge estado={c.estado} /></TableCell>
               <TableCell>
-                {c.estado === "pendiente" && (
+                {c.estado === "nuevo" && (
                   <Button size="xs" onClick={() => onDerivar(c.id)}>Derivar</Button>
                 )}
               </TableCell>

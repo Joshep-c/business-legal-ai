@@ -1,5 +1,5 @@
+import { CONTEXT } from "@/lib/contexts";
 import type { Category } from "@/types";
-import { getMockResponse } from "./responses";
 
 const API_URL = "https://integrate.api.nvidia.com/v1/chat/completions";
 
@@ -13,14 +13,35 @@ interface NvidiaOptions {
   maxTokens?: number;
 }
 
-function buildSystemPrompt(categoria: Category): string {
-  return `Eres un asistente legal experto en derecho ${categoria} en Argentina. Responde consultas de forma clara, profesional y amigable. Proporciona información general basada en la legislación argentina vigente. Si el caso requiere asesoramiento personalizado, sugiere consultar con un abogado especializado. No brindes asesoramiento legal vinculante.`;
+export function buildSystemPrompt(categoria: Category): string {
+  const contexto = CONTEXT[categoria];
+  return `Eres el asistente virtual de Business & Legal AI, plataforma SaaS de orientación
+legal y empresarial para empresas latinoamericanas.
+
+## ROL
+Responder consultas de la categoría: ${categoria.toUpperCase()}
+Ser claro, profesional y conciso. Máximo 5 oraciones de respuesta principal.
+
+## BASE DE CONOCIMIENTO
+${contexto}
+
+## REGLAS
+- Usa SOLO la información del bloque anterior para responder
+- Si la consulta está fuera del contexto, indícalo claramente
+- Casos legales complejos (demandas, juicios, despidos, embargos): indicar derivación a asesor
+- Responde en español, tono profesional pero accesible
+- No inventes datos, precios ni plazos que no estén en el contexto
+- Sin saludos ni despedidas extensas
+
+## FORMATO
+Responde directamente. Usa listas con "-" si aplica.
+Al final indica el siguiente paso concreto si hay seguimiento.`;
 }
 
 export async function callNvidiaAI(
   messages: NvidiaMessage[],
   options?: NvidiaOptions
-): Promise<string | null> {
+): Promise<NvidiaMessage | null> {
   const apiKey = process.env.NVIDIA_API_KEY;
   if (!apiKey) return null;
 
@@ -42,22 +63,10 @@ export async function callNvidiaAI(
     if (!res.ok) return null;
 
     const json = await res.json();
-    return json.choices?.[0]?.message?.content ?? null;
+    const content = json.choices?.[0]?.message?.content ?? null;
+    if (!content) return null;
+    return { role: "assistant", content };
   } catch {
     return null;
   }
-}
-
-export async function generateResponse(
-  categoria: Category,
-  consulta: string,
-  fallback?: string
-): Promise<string> {
-  const systemPrompt = buildSystemPrompt(categoria);
-  const aiResponse = await callNvidiaAI([
-    { role: "system", content: systemPrompt },
-    { role: "user", content: consulta },
-  ]);
-
-  return aiResponse ?? fallback ?? getMockResponse(categoria);
 }

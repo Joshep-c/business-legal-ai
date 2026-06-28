@@ -9,9 +9,9 @@ export function Hero() {
         <span className="text-primary"> con IA</span>
       </h1>
       <p className="max-w-lg text-lg text-muted-foreground">
-        Consulta sobre temas laborales, tributarios, corporativos, contractuales,
-        comerciales y de propiedad intelectual. Obtén respuestas rápidas basadas
-        en la legislación argentina.
+        Consulta sobre servicios, temas legales, trámites empresariales y más.
+        Obtén respuestas rápidas basadas en nuestra base de conocimiento
+        especializada para empresas latinoamericanas.
       </p>
       <div className="flex gap-4">
         <Link href="/chat">
@@ -24,7 +24,7 @@ export function Hero() {
       <div className="mt-8 grid grid-cols-3 gap-8 text-center">
         <div>
           <p className="text-2xl font-bold">6</p>
-          <p className="text-sm text-muted-foreground">Categorías legales</p>
+          <p className="text-sm text-muted-foreground">Categorías</p>
         </div>
         <div>
           <p className="text-2xl font-bold">100+</p>

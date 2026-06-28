@@ -1,47 +1,44 @@
 export type Category =
-  | "laboral"
-  | "tributario"
-  | "corporativo"
-  | "contratos"
-  | "comercial"
-  | "propiedad-intelectual";
+  | "servicios"
+  | "legal"
+  | "tramites"
+  | "eventos"
+  | "cotizar"
+  | "asesor";
 
 export type EstadoConsulta =
-  | "pendiente"
+  | "nuevo"
   | "respondido"
-  | "derivado"
-  | "cerrado";
+  | "derivado";
 
 export interface Consultation {
   id: string;
+  nombre: string;
+  empresa: string;
+  contacto: string;
+  tipo_usuario: string;
   categoria: Category;
   consulta: string;
   respuesta: string;
   estado: EstadoConsulta;
-  usuario: UserData;
   createdAt: string;
   updatedAt: string;
 }
 
-export interface UserData {
+export interface ChatPayload {
   nombre: string;
   empresa: string;
   contacto: string;
-  tipo_usuario: "emprendedor" | "pyme" | "asesor" | "otro";
-}
-
-export interface ChatPayload {
+  tipo_usuario: string;
+  categoria: Category;
   consulta: string;
-  categoria?: Category;
-  usuario: UserData;
 }
 
 export interface ChatResponse {
-  consultaId: string;
+  id: string;
   categoria: Category;
   respuesta: string;
   estado: EstadoConsulta;
-  derivado: boolean;
 }
 
 export interface MetricsResponse {

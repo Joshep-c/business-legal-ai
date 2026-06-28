@@ -1,21 +1,21 @@
 import type { Category } from "@/types";
 
 const LABELS: Record<Category, string> = {
-  laboral: "Laboral",
-  tributario: "Tributario",
-  corporativo: "Corporativo",
-  contratos: "Contratos",
-  comercial: "Comercial",
-  "propiedad-intelectual": "Prop. Intelectual",
+  servicios: "Servicios",
+  legal: "Legal",
+  tramites: "Trámites",
+  eventos: "Eventos",
+  cotizar: "Cotizar",
+  asesor: "Asesor",
 };
 
 const COLORS: Record<Category, string> = {
-  laboral: "bg-blue-500",
-  tributario: "bg-emerald-500",
-  corporativo: "bg-purple-500",
-  contratos: "bg-amber-500",
-  comercial: "bg-rose-500",
-  "propiedad-intelectual": "bg-cyan-500",
+  servicios: "bg-blue-500",
+  legal: "bg-emerald-500",
+  tramites: "bg-purple-500",
+  eventos: "bg-amber-500",
+  cotizar: "bg-rose-500",
+  asesor: "bg-cyan-500",
 };
 
 interface CategoryChartProps {

@@ -1,23 +1,23 @@
 import type { Category } from "@/types";
 
 const KEYWORDS: Record<Category, string[]> = {
-  laboral: ["despido", "indemnizaci", "renuncia", "sueldo", "salario", "empleado", "trabajador", "horas extra", "vacaciones", "aguinaldo", "licencia", "sindicato", "convenio colectivo", "recibo de sueldo"],
-  tributario: ["iva", "ganancias", "monotributo", "impuesto", "afip", "deduc", "factura", "ingresos brutos", "ariba", "constancia", "categoría", "recaudación"],
-  corporativo: ["sas", "srl", "sociedad", "accionista", "gerente", "asamblea", "balance", "estatuto", "igj", "constituir", "liquidar", "fusion", "directorio"],
-  contratos: ["contrato", "cláusula", "incumplimiento", "rescisión", "alquiler", "arrendamiento", "comodato", "servicio", "proveedor", "penalidad", "multa", "fuerza mayor"],
-  comercial: ["marca", "competencia", "publicidad", "consumidor", "defensa del consumidor", "garantía", "precio", "proveedor", "comercial", "franquicia"],
-  "propiedad-intelectual": ["patente", "copyright", "derecho de autor", "propiedad intelectual", "secreto comercial", "confidencialidad", "licencia de uso", "marca registrada", "inpi", "plagio", "infracción"],
+  servicios: ["plan", "precio", "costo", "suscripción", "mensual", "básico", "pro", "enterprise", "cuánto cuesta", "tarifa", "pago", "facturación"],
+  legal: ["demanda", "juicio", "contrato", "abogado", "indemnización", "despido", "cobranza", "sunat", "fiscalización", "laboral", "tributario", "penal", "deuda", "embargo", "sentencia", "notarial", "mintra", "liquidación"],
+  tramites: ["ruc", "sunat", "sunarp", "indecon", "licencia", "funcionamiento", "registro", "marca", "certificado", "vigencia", "trámite", "formulario", "municipal", "escritura"],
+  eventos: ["taller", "webinar", "evento", "charla", "conferencia", "capacitación", "mentoría", "julio", "agosto", "inscripción", "agenda"],
+  cotizar: ["cotizar", "cotización", "demo", "presupuesto", "descuento", "plan anual", "piloto", "propuesta", "ongs", "educativas"],
+  asesor: ["asesor", "derivar", "hablar con", "humano", "whatsapp", "urgencia", "contacto", "guardia", "historial"],
 };
 
 const DERIVACION_KEYWORDS = [
-  "demanda", "juicio", "abogado", "litigio", "tribunal", "juzgado", "sentencia", "reclamo judicial",
-  "carta documento", "acciones legales", "denuncia", "querella", "excedió", "perdió",
+  "demanda", "juicio", "despido arbitrario", "embargo", "denuncia penal",
+  "acciones legales", "carta notarial", "proceso judicial", "abogado",
 ];
 
-export function classify(text: string): { categoria: Category; derivado: boolean } {
+export function classifyConsult(text: string, buttonCategory: Category): { category: Category; shouldDerive: boolean } {
   const lower = text.toLowerCase();
 
-  let bestCategory: Category = "contratos";
+  let bestCategory: Category = buttonCategory;
   let maxScore = 0;
 
   for (const [cat, words] of Object.entries(KEYWORDS)) {
@@ -28,7 +28,7 @@ export function classify(text: string): { categoria: Category; derivado: boolean
     }
   }
 
-  const derivado = DERIVACION_KEYWORDS.some((w) => lower.includes(w));
+  const shouldDerive = DERIVACION_KEYWORDS.some((w) => lower.includes(w)) || bestCategory === "asesor";
 
-  return { categoria: bestCategory, derivado };
+  return { category: bestCategory, shouldDerive };
 }

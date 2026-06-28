@@ -38,7 +38,7 @@ export default function AdminPage() {
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <MetricCard title="Total Consultas" value={metrics.total} />
-        <MetricCard title="Pendientes" value={metrics.byStatus.pendiente} />
+        <MetricCard title="Nuevas" value={metrics.byStatus.nuevo} />
         <MetricCard title="Derivadas" value={metrics.byStatus.derivado} />
         <MetricCard title="Respondidas" value={metrics.byStatus.respondido} />
       </div>
@@ -53,7 +53,7 @@ export default function AdminPage() {
           <div className="space-y-2">
             {metrics.recent.map((c) => (
               <div key={c.id} className="rounded-lg border p-3 text-sm">
-                <p className="font-medium">{c.usuario.nombre}</p>
+                <p className="font-medium">{c.nombre}</p>
                 <p className="text-xs text-muted-foreground">{c.categoria} — {new Date(c.createdAt).toLocaleDateString("es-AR")}</p>
               </div>
             ))}

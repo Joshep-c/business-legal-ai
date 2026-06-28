@@ -1,11 +1,11 @@
 import { ChatBot } from "@/components/chat/ChatBot";
 import type { Category } from "@/types";
 
+const VALID_CATEGORIES: Category[] = ["servicios", "legal", "tramites", "eventos", "cotizar", "asesor"];
+
 export default async function ChatPage(props: { searchParams: Promise<{ categoria?: string }> }) {
   const searchParams = await props.searchParams;
-  const categoria = (["laboral", "tributario", "corporativo", "contratos", "comercial", "propiedad-intelectual"] satisfies Category[] as Category[]).includes(
-    searchParams.categoria as Category
-  )
+  const categoria = (VALID_CATEGORIES as Category[]).includes(searchParams.categoria as Category)
     ? (searchParams.categoria as Category)
     : undefined;
 

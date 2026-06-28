@@ -4,12 +4,12 @@ import { Badge } from "@/components/ui/badge";
 import type { CategoryConfig } from "@/types";
 
 const CATEGORIES: CategoryConfig[] = [
-  { id: "laboral", label: "Laboral", description: "Despidos, indemnizaciones, convenios colectivos", icon: "⚖️" },
-  { id: "tributario", label: "Tributario", description: "IVA, Ganancias, Monotributo, AFIP", icon: "💰" },
-  { id: "corporativo", label: "Corporativo", description: "SAS, SRL, sociedades, IGJ", icon: "🏢" },
-  { id: "contratos", label: "Contratos", description: "Alquileres, incumplimientos, rescisión", icon: "📝" },
-  { id: "comercial", label: "Comercial", description: "Marcas, competencia, consumidor", icon: "🏷️" },
-  { id: "propiedad-intelectual", label: "Propiedad Intelectual", description: "Patentes, copyright, marcas", icon: "©️" },
+  { id: "servicios", label: "Servicios", description: "Planes, precios y suscripciones", icon: "⚙️" },
+  { id: "legal", label: "Legal", description: "Contratos, cobranza, laboral, tributario", icon: "⚖️" },
+  { id: "tramites", label: "Trámites", description: "RUC, licencias, registro de marca", icon: "📋" },
+  { id: "eventos", label: "Eventos", description: "Talleres, webinars, capacitaciones", icon: "📅" },
+  { id: "cotizar", label: "Cotizar", description: "Solicita una cotización personalizada", icon: "💰" },
+  { id: "asesor", label: "Asesor", description: "Habla con un asesor especializado", icon: "👤" },
 ];
 
 export function CategoryGrid() {

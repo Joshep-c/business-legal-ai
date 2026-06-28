@@ -5,14 +5,20 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import type { UserData } from "@/types";
+
+interface FormFields {
+  nombre: string;
+  empresa: string;
+  contacto: string;
+  tipo_usuario: string;
+}
 
 interface UserFormProps {
-  onSubmit: (data: UserData) => void;
+  onSubmit: (data: FormFields) => void;
 }
 
 export function UserForm({ onSubmit }: UserFormProps) {
-  const [form, setForm] = useState<Omit<UserData, "tipo_usuario"> & { tipo_usuario: string }>({
+  const [form, setForm] = useState<FormFields>({
     nombre: "",
     empresa: "",
     contacto: "",
@@ -22,7 +28,7 @@ export function UserForm({ onSubmit }: UserFormProps) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.nombre || !form.contacto) return;
-    onSubmit(form as UserData);
+    onSubmit(form);
   };
 
   return (

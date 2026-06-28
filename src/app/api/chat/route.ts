@@ -1,39 +1,47 @@
 import { NextRequest, NextResponse } from "next/server";
-import { classify } from "@/lib/classifier";
-import { generateResponse } from "@/lib/ai";
+import { classifyConsult } from "@/lib/classifier";
+import { buildSystemPrompt, callNvidiaAI } from "@/lib/ai";
 import { saveConsultation } from "@/lib/data";
 import { getMockResponse } from "@/lib/responses";
-import type { ChatPayload, ChatResponse } from "@/types";
+import { CONTEXT } from "@/lib/contexts";
+import type { Category } from "@/types";
+
+const VALID_CATEGORIES: Category[] = ["servicios", "legal", "tramites", "eventos", "cotizar", "asesor"];
 
 export async function POST(request: NextRequest) {
   try {
-    const body: ChatPayload = await request.json();
+    const body = await request.json();
+    const { nombre, contacto, empresa, tipo_usuario, consulta } = body;
+    const categoriaParam = body.categoria as string;
 
-    if (!body.consulta || !body.usuario) {
-      return NextResponse.json({ error: "consulta y usuario son requeridos" }, { status: 400 });
+    if (!nombre || !contacto || !consulta) {
+      return NextResponse.json({ error: "Faltan campos requeridos" }, { status: 400 });
     }
 
-    const { categoria, derivado } = classify(body.consulta);
-    const respuesta = await generateResponse(categoria, body.consulta, getMockResponse(categoria));
-    const estado = derivado ? "derivado" : "respondido";
+    const buttonCategory = VALID_CATEGORIES.includes(categoriaParam as Category)
+      ? (categoriaParam as Category)
+      : "servicios";
+
+    const { category, shouldDerive } = classifyConsult(consulta, buttonCategory);
+
+    const systemPrompt = buildSystemPrompt(category);
+    const aiResponse = await callNvidiaAI([
+      { role: "system", content: systemPrompt },
+      { role: "user", content: consulta },
+    ]);
+
+    const estado = shouldDerive ? "derivado" : "respondido";
+    const respuesta = shouldDerive
+      ? CONTEXT.asesor
+      : (aiResponse?.content ?? getMockResponse(category));
 
     const saved = saveConsultation({
-      categoria,
-      consulta: body.consulta,
-      respuesta,
-      estado,
-      usuario: body.usuario,
+      nombre, empresa: empresa || "", contacto,
+      tipo_usuario: tipo_usuario || "otro",
+      categoria: category, consulta, respuesta, estado,
     });
 
-    const result: ChatResponse = {
-      consultaId: saved.id,
-      categoria,
-      respuesta,
-      estado,
-      derivado,
-    };
-
-    return NextResponse.json(result, { status: 201 });
+    return NextResponse.json({ respuesta, estado, id: saved.id, categoria: category });
   } catch {
     return NextResponse.json({ error: "Error interno del servidor" }, { status: 500 });
   }

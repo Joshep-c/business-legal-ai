@@ -10,7 +10,7 @@ export async function PATCH(request: NextRequest) {
       return NextResponse.json({ error: "id y estado son requeridos" }, { status: 400 });
     }
 
-    const validStates: EstadoConsulta[] = ["pendiente", "respondido", "derivado", "cerrado"];
+    const validStates: EstadoConsulta[] = ["nuevo", "respondido", "derivado"];
     if (!validStates.includes(body.estado)) {
       return NextResponse.json({ error: "Estado inválido" }, { status: 400 });
     }

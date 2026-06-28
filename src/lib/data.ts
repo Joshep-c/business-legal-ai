@@ -44,8 +44,8 @@ export function getMetrics(): MetricsResponse {
   const all = readAll();
   const byCategory = {} as Record<Category, number>;
   const byStatus = {} as Record<EstadoConsulta, number>;
-  const categories: Category[] = ["laboral", "tributario", "corporativo", "contratos", "comercial", "propiedad-intelectual"];
-  const statuses: EstadoConsulta[] = ["pendiente", "respondido", "derivado", "cerrado"];
+  const categories: Category[] = ["servicios", "legal", "tramites", "eventos", "cotizar", "asesor"];
+  const statuses: EstadoConsulta[] = ["nuevo", "respondido", "derivado"];
 
   for (const cat of categories) byCategory[cat] = 0;
   for (const st of statuses) byStatus[st] = 0;

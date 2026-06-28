@@ -13,7 +13,7 @@ interface ChatBotProps {
 }
 
 export function ChatBot({ initialCategory }: ChatBotProps) {
-  const { userData, messages, loading, error, setUserData, sendMessage } = useChat();
+  const { formData, messages, loading, error, setFormData, sendMessage } = useChat(initialCategory);
   const [input, setInput] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -24,7 +24,7 @@ export function ChatBot({ initialCategory }: ChatBotProps) {
     await sendMessage(text);
   };
 
-  if (!userData) {
+  if (!formData) {
     return (
       <div className="mx-auto max-w-md py-12">
         <h2 className="mb-6 text-xl font-semibold text-center">
@@ -32,7 +32,7 @@ export function ChatBot({ initialCategory }: ChatBotProps) {
             ? `Consulta sobre ${initialCategory}`
             : "Completa tus datos para comenzar"}
         </h2>
-        <UserForm onSubmit={setUserData} />
+        <UserForm onSubmit={setFormData} />
       </div>
     );
   }
