@@ -11,5 +11,18 @@
     "estado": "derivado",
     "createdAt": "2026-06-20T14:30:00Z",
     "updatedAt": "2026-06-20T14:35:00Z"
+  },
+  {
+    "id": "0565844d-6ac8-48df-bccc-ebf0a739dfdc",
+    "nombre": "asdasd",
+    "empresa": "asdasd",
+    "contacto": "adad",
+    "tipo_usuario": "pyme",
+    "categoria": "eventos",
+    "consulta": "hola",
+    "respuesta": "¿En qué puedo ayudarte? Tenemos varios eventos y beneficios disponibles, como el taller de formalización empresarial en julio o el webinar de gestión legal para pymes en agosto. ¿Te gustaría obtener más información sobre alguno de ellos?",
+    "estado": "respondido",
+    "createdAt": "2026-06-28T04:42:15.363Z",
+    "updatedAt": "2026-06-28T04:42:15.363Z"
   }
 ]

@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { classifyConsult } from "@/lib/classifier";
 import { saveConsultation } from "@/lib/data";
-import { RESPONSES } from "@/lib/responses";
 import { CONTEXT } from "@/lib/contexts";
 import type { Category } from "@/types";
 
@@ -22,8 +21,26 @@ export async function POST(request: NextRequest) {
       : "servicios";
 
     const { category, shouldDerive } = classifyConsult(consulta, buttonCategory);
-    const contexto = CONTEXT[category];
 
+    if (shouldDerive) {
+      const respuesta = CONTEXT.asesor;
+      const saved = saveConsultation({
+        nombre, empresa: empresa || "", contacto,
+        tipo_usuario: tipo_usuario || "otro",
+        categoria: category, consulta, respuesta, estado: "derivado",
+      });
+      return NextResponse.json({ respuesta, estado: "derivado", id: saved.id, categoria: category });
+    }
+
+    const apiKey = process.env.NVIDIA_API_KEY;
+    if (!apiKey) {
+      return NextResponse.json(
+        { error: "El asistente no está disponible en este momento. Intenta más tarde." },
+        { status: 503 }
+      );
+    }
+
+    const contexto = CONTEXT[category];
     const systemPrompt = `Eres el asistente virtual de Business & Legal AI.
 
 ## CATEGORÍA ACTIVA
@@ -41,54 +58,55 @@ ${contexto}
 
     let respuesta: string;
 
-    if (shouldDerive) {
-      respuesta = RESPONSES["asesor"];
-    } else {
-      const apiKey = process.env.NVIDIA_API_KEY;
-      if (apiKey) {
-        try {
-          const aiRes = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
-            method: "POST",
-            headers: {
-              Authorization: `Bearer ${apiKey}`,
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              model: process.env.NVIDIA_MODEL ?? "meta/llama-3.3-70b-instruct",
-              messages: [
-                { role: "system", content: systemPrompt },
-                { role: "user", content: consulta },
-              ],
-              temperature: 0.2,
-              top_p: 0.7,
-              max_tokens: 1024,
-              stream: false,
-            }),
-          });
+    try {
+      const aiRes = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          model: process.env.NVIDIA_MODEL ?? "meta/llama-3.3-70b-instruct",
+          messages: [
+            { role: "system", content: systemPrompt },
+            { role: "user", content: consulta },
+          ],
+          temperature: 0.2,
+          top_p: 0.7,
+          max_tokens: 1024,
+          stream: false,
+        }),
+      });
 
-          if (aiRes.ok) {
-            const data = await aiRes.json();
-            respuesta = data.choices?.[0]?.message?.content ?? RESPONSES[category];
-          } else {
-            respuesta = RESPONSES[category];
-          }
-        } catch {
-          respuesta = RESPONSES[category];
-        }
-      } else {
-        respuesta = RESPONSES[category];
+      if (!aiRes.ok) {
+        return NextResponse.json(
+          { error: "El asistente no está disponible en este momento. Intenta más tarde." },
+          { status: 503 }
+        );
       }
-    }
 
-    const estado = shouldDerive ? "derivado" : "respondido";
+      const data = await aiRes.json();
+      respuesta = data.choices?.[0]?.message?.content?.trim();
+      if (!respuesta) {
+        return NextResponse.json(
+          { error: "El asistente no está disponible en este momento. Intenta más tarde." },
+          { status: 503 }
+        );
+      }
+    } catch {
+      return NextResponse.json(
+        { error: "El asistente no está disponible en este momento. Intenta más tarde." },
+        { status: 503 }
+      );
+    }
 
     const saved = saveConsultation({
       nombre, empresa: empresa || "", contacto,
       tipo_usuario: tipo_usuario || "otro",
-      categoria: category, consulta, respuesta, estado,
+      categoria: category, consulta, respuesta, estado: "respondido",
     });
 
-    return NextResponse.json({ respuesta, estado, id: saved.id, categoria: category });
+    return NextResponse.json({ respuesta, estado: "respondido", id: saved.id, categoria: category });
   } catch {
     return NextResponse.json({ error: "Error interno del servidor" }, { status: 500 });
   }

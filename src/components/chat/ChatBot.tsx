@@ -15,7 +15,7 @@ interface ChatBotProps {
 }
 
 export function ChatBot({ initialCategory }: ChatBotProps) {
-  const { formData, messages, loading, error, setFormData, sendMessage } = useChat(initialCategory);
+  const { formData, messages, loading, setFormData, sendMessage } = useChat(initialCategory);
   const [input, setInput] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -57,18 +57,13 @@ export function ChatBot({ initialCategory }: ChatBotProps) {
           </p>
         )}
         {messages.map((msg, i) => (
-          <ChatMessage key={i} role={msg.role} content={msg.content} />
+          <ChatMessage key={i} role={msg.role} content={msg.content} error={msg.error} />
         ))}
         {loading && (
           <div className="flex justify-start">
             <div className="rounded-xl bg-muted px-4 py-2 text-sm text-muted-foreground">
               Escribiendo respuesta...
             </div>
-          </div>
-        )}
-        {error && (
-          <div className="rounded-lg bg-destructive/10 px-4 py-2 text-sm text-destructive">
-            {error}
           </div>
         )}
       </div>
